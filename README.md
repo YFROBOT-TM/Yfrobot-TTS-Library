@@ -1,6 +1,16 @@
 # Yfrobot-TTS-Library
 YFROBOT TTS module Library for Arduino
-注意，硬件有更新V2模块。
+V1、V2 模块使用 115200。V3 沿用 V2 的 UTF-8 协议，波特率改为 9600。
+
+## V3 快速使用
+
+引入 `#include <YFTTSV3.h>`，主板 TX 连接模块 RX，两端共地。
+以下两组写法按主板选用，初始化放在 `setup()` 内。
+
+- [UNO 示例](examples/YFTTSV3_Demo_UNO/YFTTSV3_Demo_UNO.ino) 使用 `SoftwareSerial mySerial(-1, 10);` 和 `YFTTSV3 YF_TTS(mySerial);`，调用 `YF_TTS.begin();`。
+- [ESP32 示例](examples/YFTTSV3_Demo_ESP/YFTTSV3_Demo_ESP.ino) 使用 `YFTTSV3 YF_TTS(&Serial2);`，调用 `YF_TTS.begin(-1, 25);`，TX 为 GPIO25。
+
+已有 V2 程序可保留 YFTTSV2 类，将模块的 `begin` 波特率改为 9600。调试串口独立设置。
 
 ![](./assets/YFTTS.jpg)![](./assets/yfrobot_tts.png)
 
@@ -9,7 +19,7 @@ YFROBOT TTS module Library for Arduino
 
 * 产品购买链接: [YFROBOT商城](https://www.yfrobot.com/)、[YFROBOT淘宝商城](https://yfrobot.taobao.com/).
 
-#### 库使用说明：
+#### V1 / V2 库使用说明：
 * 调用库：
 
 `#include <YFTTS.h>   // 包含头文件`
@@ -75,6 +85,7 @@ ESP32系列             |   √已测试    | 硬串口Serial2
 
 ## 更新日志 Release Note
 
+* V2.1.0    新增 V3 默认 9600 初始化和 UNO、ESP32 示例。
 * V2.0.2    修复语音合成模块V2 函数：setTTSParameters，编码数据错误。Update Date: 20251111
 * V2.0.1    新增语音合成模块V2支持(V2模块支持UTF8编码，完全适配arduino，显著减少Flash占用，程序空间释放，更适合多功能应用)，并修改更新example，已测试。Update Date: 20251107
 * V0.0.4    增加speak函数，适配字符串变量、数字变量，并修改更新example，已测试。Update Date: 20240923

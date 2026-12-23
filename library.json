@@ -1,5 +1,6 @@
 {
     "name": "Yfrobot TTS modules Library",
+    "version": "2.1.0",
     "keywords": "yfrobot, TTS, speech synthesis",
     "description": "Library that makes TTS modules work easy to use.",
     "repository":
@@ -10,6 +11,7 @@
     "frameworks": "arduino",
     "platforms": [
       "atmelavr",
-      "atmelsam"
+      "atmelsam",
+      "espressif32"
     ]
 }
